@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Bricks | Presentación Ejecutiva Desbloqueada</title>
+  <meta name="description" content="Presentación ejecutiva desbloqueada de Digital Bricks sobre hoja de ruta digital, trazabilidad y control operativo en proyectos complejos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060d15;
+      --bg-soft: #0a131d;
+      --panel: #0c1722;
+      --panel-2: #0f1c29;
+      --panel-3: #132130;
+      --text: #f4f7fb;
+      --text-soft: #c6d1df;
+      --text-dim: #8fa0b3;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --orange: #fe7f00;
+      --orange-soft: #ff9a3d;
+      --orange-dim: rgba(254, 127, 0, 0.12);
+      --orange-line: rgba(254, 127, 0, 0.24);
+      --light-panel: #f3efe7;
+      --light-line: rgba(8, 14, 23, 0.08);
+      --shell: min(1180px, calc(100% - 40px));
+      --topbar-height: 48px;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-lg: 0 26px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(254, 127, 0, 0.06), transparent 20%),
+        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.03), transparent 18%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Barlow", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--orange);
+      color: #fff;
+      min-height: var(--topbar-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+    }
+
+    .shell {
+      width: var(--shell);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 86px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+      color: var(--orange-soft);
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+
+    .hero {
+      min-height: calc(100svh - var(--topbar-height));
+      padding: 32px 0 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero .shell {
+      width: min(1260px, calc(100% - 40px));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.54fr) minmax(0, 1.46fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding-top: 0;
+      max-width: 390px;
+    }
+
+    .brand-mark {
+      width: min(200px, 40vw);
+      margin-bottom: 28px;
+    }
+
+    .hero h1,
+    .section-title {
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 {
+      max-width: 11ch;
+      font-size: clamp(1.95rem, 3.5vw, 3.05rem);
+      margin-bottom: 0.95rem;
+    }
+
+    .hero h1 .accent {
+      color: var(--orange);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .hero-subtitle {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 44ch;
+      margin-bottom: 1.15rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 1.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 127, 0, 0.65);
+      background: linear-gradient(180deg, #ff922d 0%, #fe7f00 100%);
+      color: #fff;
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(254, 127, 0, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(254, 127, 0, 0.3);
+      background: linear-gradient(180deg, #ff9f43 0%, #ff8613 100%);
+    }
+
+    .video-shell {
+      border: 1px solid var(--orange-line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(12, 23, 34, 0.98), rgba(9, 16, 25, 0.98));
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .hero-video {
+      width: 100%;
+      max-width: 920px;
+      justify-self: end;
+    }
+
+    .video-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .video-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgba(254, 127, 0, 0.12);
+    }
+
+    .video-duration {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(254, 127, 0, 0.34);
+      background: rgba(6, 12, 20, 0.96);
+      color: var(--orange-soft);
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .video-frame {
+      padding: 0.85rem;
+      background:
+        radial-gradient(circle at top right, rgba(254, 127, 0, 0.06), transparent 24%),
+        rgba(7, 13, 21, 0.88);
+    }
+
+    wistia-player {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .video-bottom {
+      display: flex;
+      justify-content: flex-start;
+      gap: 1rem;
+      padding: 0.95rem 1rem 1.05rem;
+      border-top: 1px solid var(--line);
+      background: rgba(3, 9, 15, 0.78);
+    }
+
+    .video-title {
+      max-width: none;
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .logos-section {
+      position: relative;
+      padding: 46px 0;
+      margin-top: 18px;
+      isolation: isolate;
+    }
+
+    .logos-section::before {
+      content: "";
+      position: absolute;
+      inset: 0 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #f6f2eb 0%, #ece6dd 100%);
+      border-top: 1px solid rgba(8, 14, 23, 0.06);
+      border-bottom: 1px solid rgba(8, 14, 23, 0.08);
+      z-index: -1;
+    }
+
+    .logos-panel {
+      background: transparent;
+      color: #10202f;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .logos-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 1.65rem;
+    }
+
+    .logos-head h2 {
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #122231;
+      max-width: 14ch;
+    }
+
+    .logos-head p {
+      max-width: 42ch;
+      color: #4f6274;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .logo-item {
+      min-height: 92px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(8, 14, 23, 0.06);
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .logo-item img {
+      max-height: 42px;
+      width: auto;
+      object-fit: contain;
+      filter: saturate(0.94);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-copy {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 56ch;
+    }
+
+    .diagnostic-grid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .calendly-panel {
+      width: min(100%, 860px);
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(12, 23, 34, 0.96), rgba(8, 14, 22, 0.96));
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.22);
+    }
+
+    .calendly-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #fff;
+      min-height: 680px;
+    }
+
+    .calendly-inline-widget {
+      min-width: 320px;
+      height: 680px;
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(13, 24, 36, 0.9), rgba(9, 16, 24, 0.94));
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--orange-line);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.3rem 1.4rem;
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--orange-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange-soft);
+      flex-shrink: 0;
+      position: relative;
+      background: rgba(254, 127, 0, 0.08);
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .faq-icon::before {
+      width: 12px;
+      height: 2px;
+    }
+
+    .faq-icon::after {
+      width: 2px;
+      height: 12px;
+    }
+
+    .faq-item[open] .faq-icon::after {
+      opacity: 0;
+      transform: scaleY(0.2);
+    }
+
+    .faq-answer {
+      padding: 0 1.4rem 1.35rem;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      max-width: 72ch;
+    }
+
+    .footer {
+      padding: 36px 0 48px;
+    }
+
+    .footer-shell {
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .footer-logo {
+      width: min(190px, 46vw);
+      opacity: 0.9;
+    }
+
+    .footer-copy {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 78ch;
+    }
+
+    .footer-meta {
+      color: var(--text-dim);
+      font-size: 0.86rem;
+      line-height: 1.75;
+      max-width: 90ch;
+    }
+
+    .footer-link {
+      color: var(--orange-soft);
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .diagnostic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        order: 1;
+      }
+
+      .hero-video {
+        order: 2;
+      }
+
+      .logo-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: calc(100svh - var(--topbar-height));
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .hero .shell {
+        width: var(--shell);
+      }
+
+      .brand-mark {
+        width: min(180px, 52vw);
+        margin-bottom: 28px;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+
+      .video-top,
+      .video-bottom {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .logos-panel {
+        padding: 0;
+      }
+
+      .logos-head {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .logo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .calendly-panel {
+        padding: 18px;
+      }
+
+      .calendly-frame,
+      .calendly-inline-widget {
+        min-height: 700px;
+        height: 700px;
+      }
+
+      .faq-item summary {
+        font-size: 1.05rem;
+        padding: 1.15rem 1.15rem;
+      }
+
+      .faq-answer {
+        padding: 0 1.15rem 1.15rem;
+        font-size: 0.94rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Solo para líderes de proyectos y obras de +US$5M en el Perú</div>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <img
+            class="brand-mark"
+            src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+            alt="Digital Bricks"
+          >
+          <div class="eyebrow">Presentación ejecutiva desbloqueada</div>
+          <h1>Cómo estructurar una hoja de ruta digital para retomar el <span class="accent">control de tu obra.</span></h1>
+          <p class="hero-subtitle">
+            En estos 6 minutos, Germán detalla el método exacto que usamos para centralizar la información y proteger los márgenes en proyectos de alta complejidad.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#diagnostico">Solicitar sesión de diagnóstico</a>
+          </div>
+        </div>
+
+        <div class="hero-video">
+          <div class="video-shell">
+            <div class="video-top">
+              <div class="video-tag">Presentación ejecutiva en video</div>
+              <div class="video-duration">6 min</div>
+            </div>
+            <div class="video-frame">
+              <script src="https://fast.wistia.com/player.js" async></script>
+              <script src="https://fast.wistia.com/embed/n859kxzi9i.js" async type="module"></script>
+              <wistia-player media-id="n859kxzi9i" aspect="1.7777777777777777"></wistia-player>
+            </div>
+            <div class="video-bottom">
+              <div class="video-title">Control de proyectos: por qué se pierde y cómo recuperar trazabilidad operativa.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos-section section">
+      <div class="shell">
+        <div class="logos-panel">
+          <div class="logos-head">
+            <div>
+              <div class="eyebrow">Experiencia</div>
+              <h2>Ellos confian en nosotros</h2>
+            </div>
+            <p>
+              Digital Bricks ha acompañado iniciativas en construcción, minería, infraestructura e ingeniería,
+              trabajando con organizaciones que requieren mayor control, trazabilidad y consistencia operativa.
+            </p>
+          </div>
+
+          <div class="logo-grid" aria-label="Empresas que han trabajado con Digital Bricks">
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/aecom.png" alt="AECOM"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/arcadis.png" alt="Arcadis"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/hatch.png" alt="Hatch"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/sacyr.png" alt="Sacyr"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/ohla.png" alt="OHLA"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/cosapi.png" alt="Cosapi"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/stracon.png" alt="Stracon"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/cumbra.png" alt="Cumbra"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/antamina.png" alt="Antamina"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/perurail.png" alt="Perurail"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/sodimac.png" alt="Sodimac"></div>
+            <div class="logo-item"><img src="https://digitalbricks.com.pe/wp-content/uploads/2025/11/saceem.png" alt="Saceem"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagnostico">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Siguiente paso</div>
+          <h2 class="section-title">Solicita una sesión de diagnóstico de 15 minutos.</h2>
+          <p class="section-copy">
+           Analizaremos cómo fluye la información en tu obra actual, identificaremos los cuellos de botella y evaluaremos la viabilidad de implementar nuestra metodología en tu empresa.
+          </p>
+        </div>
+
+        <div class="diagnostic-grid">
+          <div class="calendly-panel">
+            <div class="calendly-frame">
+              <div class="calendly-inline-widget" data-url="https://calendly.com/daniel-digitalbricks/30min?hide_gdpr_banner=1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Preguntas frecuentes</div>
+          <h2 class="section-title">Aspectos que suelen revisar los equipos antes de avanzar.</h2>
+          <p class="section-copy">
+            Estas preguntas ayudan a aclarar el alcance del acompañamiento, el criterio de encaje y la lógica de implementación en operaciones reales.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Qué incluye exactamente el acompañamiento de Digital Bricks?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              El acompañamiento puede incluir diagnóstico inicial, definición de hoja de ruta, licenciamiento tecnológico según necesidad, capacitación del equipo, integración de procesos BIM/VDC y soporte en la implementación. El alcance se ajusta al contexto real de cada operación, no a un paquete estándar.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Mi equipo ya usa Excel, ERP y otras plataformas. ¿Esto añade más fricción?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              No se incorporan herramientas por incorporar. Primero se evalúa qué ya funciona, qué información realmente importa y qué parte del flujo hoy está generando ruido. A partir de eso, se ordena la operación para centralizar la información útil bajo una lógica más clara y sostenible.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cuánto tiempo toma la adopción por parte del equipo en obra?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              La adopción se plantea por etapas. En operaciones con buena base de coordinación, los primeros hábitos pueden asentarse en pocas semanas. En entornos con mayor complejidad o menor madurez digital, el proceso requiere más acompañamiento, pero siempre con una curva de incorporación progresiva.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué ocurre después de la sesión de diagnóstico?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Después de la sesión se revisa el caso internamente, se evalúa si existe encaje real y, de ser pertinente, se propone una hoja de ruta o una siguiente etapa de trabajo. Si no corresponde avanzar, te lo indicaremos con transparencia.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿En qué tipo de proyectos tiene más sentido aplicar este enfoque?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Suele tener más sentido en proyectos con varios frentes de coordinación, múltiples responsables, alta presión de plazo, necesidad de trazabilidad y toma de decisiones basada en información confiable. Mientras mayor sea la complejidad del flujo operativo, mayor suele ser el valor de ordenar la información correctamente.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-shell">
+      <img
+        class="footer-logo"
+        src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+        alt="Digital Bricks"
+      >
+      <div class="footer-copy">Digital Bricks © 2025</div>
+      <div class="footer-meta">
+        Este sitio web no forma parte del sitio web de YouTube, Google, Facebook o Meta; ni de Google Inc ni de Facebook Inc.
+        Además, este sitio web no cuenta con el respaldo de YouTube, Google o Facebook de ninguna manera. FACEBOOK es una marca registrada de FACEBOOK Inc. YOUTUBE es una marca registrada de GOOGLE Inc.
+      </div>
+      <a class="footer-link" href="https://digitalbricks.com.pe/politicas-de-privacidad/" target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script>
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
